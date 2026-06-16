@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Togetherly ❤️</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Application Viewport (Occupies 100% screen size) -->
+    <div class="phone-frame">
+        <!-- Toast Notification system -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Screens Container -->
+        <div class="screens-viewport">
+
+            <!-- 1. SPLASH SCREEN -->
+            <section class="screen active" id="screen-splash">
+                <div class="splash-content">
+                    <div class="heart-pulse-wrapper">
+                        <div class="heart-pulse">❤️</div>
+                        <div class="heart-pulse-ring"></div>
+                    </div>
+                    <h1 class="splash-logo">Togetherly</h1>
+                    <p class="splash-tagline">Every Love Has A Story</p>
+                    <button class="btn btn-primary btn-get-started ripple-btn" onclick="navigateTo('screen-onboarding')">
+                        Mulai Perjalanan
+                        <svg viewBox="0 0 24 24" class="btn-icon"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. ONBOARDING SCREEN (3 Slides) -->
+            <section class="screen" id="screen-onboarding">
+                <div class="onboarding-carousel" id="onboarding-carousel">
+                    <!-- Slide 1 -->
+                    <div class="onboarding-slide active" data-index="0">
+                        <div class="onboarding-illustration">
+                            <div class="floating-hearts">
+                                <span class="f-heart">💖</span>
+                                <span class="f-heart">💕</span>
+                            </div>
+                            <svg class="ill-svg" viewBox="0 0 200 200" fill="none">
+                                <circle cx="100" cy="100" r="80" fill="var(--color-bg-secondary)"/>
+                                <path d="M60 120c10-25 40-25 50 0M110 120c10-25 40-25 50 0" stroke="var(--color-primary)" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="85" cy="80" r="8" fill="var(--color-text-main)"/>
+                                <circle cx="135" cy="80" r="8" fill="var(--color-text-main)"/>
+                                <path d="M90 95c10 5 20 5 30 0" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M110 50l10 10 10-10" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h2 class="onboarding-title">Selalu Terhubung</h2>
+                        <p class="onboarding-desc">Berbagi cerita, momen, dan kebahagiaan setiap hari bersama pasangan Anda secara instan dan intim.</p>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="onboarding-slide" data-index="1">
+                        <div class="onboarding-illustration">
+                            <svg class="ill-svg" viewBox="0 0 200 200" fill="none">
+                                <circle cx="100" cy="100" r="80" fill="var(--color-bg-secondary)"/>
+                                <rect x="60" y="60" width="80" height="80" rx="10" stroke="var(--color-primary)" stroke-width="5" fill="white"/>
+                                <path d="M70 110l20-20 20 20 15-15 15 15" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="85" cy="80" r="7" fill="#FFC107"/>
+                                <path d="M100 120l10 10 20-20" stroke="#4CAF50" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h2 class="onboarding-title">Simpan Kenangan</h2>
+                        <p class="onboarding-desc">Foto, video, catatan manis, dan perjalanan cinta kalian tersimpan rapi dan aman dalam satu tempat spesial.</p>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="onboarding-slide" data-index="2">
+                        <div class="onboarding-illustration">
+                            <svg class="ill-svg" viewBox="0 0 200 200" fill="none">
+                                <circle cx="100" cy="100" r="80" fill="var(--color-bg-secondary)"/>
+                                <path d="M100 150V80M100 80c-20 0-35-15-35-30s15-30 35-30c20 0 35 15 35 30s-15 30-35 30" stroke="var(--color-primary)" stroke-width="5"/>
+                                <path d="M75 110c15-10 35-10 50 0M65 130c25-15 45-15 70 0" stroke="var(--color-accent)" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h2 class="onboarding-title">Tumbuh Bersama</h2>
+                        <p class="onboarding-desc">Bangun hubungan yang lebih sehat, saling memahami lewat Mood Tracker, Couple Games, dan kuis interaktif.</p>
+                    </div>
+                </div>
+
+                <div class="onboarding-footer">
+                    <div class="carousel-indicators">
+                        <span class="indicator active" onclick="setSlide(0)"></span>
+                        <span class="indicator" onclick="setSlide(1)"></span>
+                        <span class="indicator" onclick="setSlide(2)"></span>
+                    </div>
+                    <div class="onboarding-nav-buttons">
+                        <button class="btn btn-text" id="btn-skip-onboard" onclick="navigateTo('screen-login')">Lewati</button>
+                        <button class="btn btn-accent ripple-btn" id="btn-next-onboard" onclick="nextSlide()">
+                            Lanjut
+                        </button>
+                        <button class="btn btn-primary ripple-btn hidden" id="btn-finish-onboard" onclick="navigateTo('screen-login')">
+                            Mulai Sekarang
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. LOGIN & REGISTER SCREEN -->
+            <section class="screen" id="screen-login">
+                <div class="auth-header">
+                    <div class="auth-heart">❤️</div>
+                    <h2>Selamat Datang Kembali</h2>
+                    <p>Masuk untuk terhubung kembali dengan belahan jiwamu</p>
+                </div>
+
+                <div class="auth-container">
+                    <form id="form-login" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" class="form-control" placeholder="nama@email.com" required value="pasangan@togetherly.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Kata Sandi</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="login-password" class="form-control" placeholder="••••••••" required value="love1234">
+                                <button type="button" class="btn-toggle-password" onclick="togglePasswordVisibility('login-password')">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="login-remember" checked>
+                                <span class="checkmark"></span>
+                                Ingat Saya
+                            </label>
+                            <a href="#" class="forgot-pwd" onclick="showToast('Fitur reset password disimulasikan!')">Lupa Sandi?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block ripple-btn">Masuk</button>
+                    </form>
+
+                    <div class="auth-separator"><span>atau masuk dengan</span></div>
+                    <button class="btn btn-outline btn-block ripple-btn google-login-btn" onclick="handleSocialLogin('Google')">
+                        <svg viewBox="0 0 24 24" class="btn-icon-left"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>
+                        Google
+                    </button>
+
+                    <div class="auth-footer-text">
+                        Belum punya akun? <a href="#" onclick="switchAuthMode('register')">Daftar Sekarang</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="screen" id="screen-register">
+                <div class="auth-header">
+                    <div class="auth-heart">❤️</div>
+                    <h2>Buat Akun Bersama</h2>
+                    <p>Mulai langkah awal menuju hubungan romantis</p>
+                </div>
+
+                <div class="auth-container">
+                    <form id="form-register" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="register-name">Nama Anda</label>
+                            <input type="text" id="register-name" class="form-control" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" class="form-control" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Kata Sandi</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="register-password" class="form-control" placeholder="Minimal 8 karakter" required>
+                                <button type="button" class="btn-toggle-password" onclick="togglePasswordVisibility('register-password')">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">Konfirmasi Kata Sandi</label>
+                            <input type="password" id="register-confirm" class="form-control" placeholder="Masukkan kembali sandi" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block ripple-btn">Daftar Akun</button>
+                    </form>
+
+                    <div class="auth-footer-text">
+                        Sudah punya akun? <a href="#" onclick="switchAuthMode('login')">Masuk</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. COUPLE CONNECT SCREEN -->
+            <section class="screen" id="screen-connect">
+                <div class="screen-header">
+                    <h2>Hubungkan Cinta</h2>
+                    <p class="subtitle">Gabungkan akunmu dengan akun pasanganmu</p>
+                </div>
+                
+                <div class="connect-container">
+                    <div class="connect-illustration">
+                        <span class="left-person">👩</span>
+                        <span class="connect-line-hearts">💖-✨-💖</span>
+                        <span class="right-person">🧑</span>
+                    </div>
+
+                    <div class="your-code-box">
+                        <span class="code-label">Kode Unik Kamu:</span>
+                        <div class="code-value-wrapper">
+                            <strong id="my-couple-code">TOG-8742</strong>
+                            <button class="btn-copy" onclick="copyMyCode()">📋 Salin</button>
+                        </div>
+                    </div>
+
+                    <form id="form-connect" onsubmit="handleCoupleConnect(event)">
+                        <div class="form-group">
+                            <label for="partner-name">Nama Pasangan Anda</label>
+                            <input type="text" id="partner-name" class="form-control" placeholder="Contoh: Adelia" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="partner-code">Kode Unik Pasangan</label>
+                            <input type="text" id="partner-code" class="form-control" placeholder="Contoh: TOG-1234" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="anniversary-date">Tanggal Jadian</label>
+                            <input type="date" id="anniversary-date" class="form-control" required value="2024-11-15">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-accent btn-block ripple-btn">❤️ Hubungkan Cinta</button>
+                    </form>
+                </div>
+
+                <!-- Connect Success Modal Overlay -->
+                <div class="modal-overlay" id="connect-success-modal">
+                    <div class="success-card">
+                        <div class="floating-confetti-canvas" id="confetti-canvas-connect"></div>
+                        <div class="success-heart">💖</div>
+                        <h3>Selamat!</h3>
+                        <p>Kalian sekarang telah resmi terhubung.</p>
+                        <p class="partner-congrats">Menghitung hari-hari bahagia bersama <strong id="success-partner-name">Adelia</strong>...</p>
+                        <button class="btn btn-primary ripple-btn" onclick="goToDashboard()">Mulai Dashboard</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. DASHBOARD / HOME SCREEN -->
+            <section class="screen" id="screen-home">
+                <div class="dashboard-header">
+                    <div class="profile-avatars-row">
+                        <div class="avatar-circle user-avatar-btn" onclick="navigateTo('screen-profile')">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFD9E6'/><text x='50' y='60' font-size='40' text-anchor='middle'>🧑</text></svg>" alt="User" class="avatar-img" id="user-avatar-img">
+                        </div>
+                        <div class="couple-heart-badge">❤️</div>
+                        <div class="avatar-circle partner-avatar-btn" onclick="navigateTo('screen-profile')">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FF5C8A'/><text x='50' y='60' font-size='40' text-anchor='middle'>👩</text></svg>" alt="Partner" class="avatar-img" id="partner-avatar-img">
+                        </div>
+                    </div>
+                    <div class="couple-names-title">
+                        <span id="home-user-name">Kamu</span> & <span id="home-partner-name">Adelia</span>
+                    </div>
+                    <span class="relationship-badge-pill">💞 Pasangan Romantis</span>
+                </div>
+
+                <div class="dashboard-scroll-content">
+                    <!-- Counter Hari Bersama Card -->
+                    <div class="card card-anniversary-counter ripple-btn" onclick="navigateTo('screen-anniversary')">
+                        <p class="counter-label">Sudah bersama selama</p>
+                        <h2 class="counter-days" id="home-counter-days">578 Hari ❤️</h2>
+                        <p class="counter-footer">Sejak <span id="home-anniversary-date-string">15 November 2024</span></p>
+                        <div class="counter-bg-shapes"></div>
+                    </div>
+
+                    <!-- Mood Hari Ini Card -->
+                    <div class="card card-mood-picker">
+                        <h3>Bagaimana perasaanmu hari ini?</h3>
+                        <div class="mood-emojis-row">
+                            <button class="mood-btn" onclick="selectMood('😊', 'Bahagia')" title="Bahagia">
+                                <span class="emoji">😊</span>
+                                <span class="label">Bahagia</span>
+                            </button>
+                            <button class="mood-btn" onclick="selectMood('😍', 'Jatuh cinta')" title="Jatuh cinta">
+                                <span class="emoji">😍</span>
+                                <span class="label">Cinta</span>
+                            </button>
+                            <button class="mood-btn" onclick="selectMood('🥺', 'Rindu')" title="Rindu">
+                                <span class="emoji">🥺</span>
+                                <span class="label">Rindu</span>
+                            </button>
+                            <button class="mood-btn" onclick="selectMood('😢', 'Sedih')" title="Sedih">
+                                <span class="emoji">😢</span>
+                                <span class="label">Sedih</span>
+                            </button>
+                            <button class="mood-btn" onclick="selectMood('😡', 'Kesal')" title="Kesal">
+                                <span class="emoji">😡</span>
+                                <span class="label">Kesal</span>
+                            </button>
+                            <button class="mood-btn" onclick="selectMood('😴', 'Lelah')" title="Lelah">
+                                <span class="emoji">😴</span>
+                                <span class="label">Lelah</span>
+                            </button>
+                        </div>
+                        <div class="partner-mood-status">
+                            <span class="indicator-dot online"></span>
+                            Mood <span class="lbl-partner-name">Adelia</span> hari ini: <strong id="partner-current-mood">😍 Jatuh cinta</strong>
+                        </div>
+                    </div>
+
+                    <!-- Daily Question Promo Card -->
+                    <div class="card card-daily-q-promo" onclick="navigateTo('screen-daily-question')">
+                        <div class="dq-icon-badge">💌</div>
+                        <div class="dq-promo-info">
+                            <h4>Pertanyaan Harian</h4>
+                            <p id="home-daily-q-text">"Apa hal kecil yang membuatmu bahagia hari ini?"</p>
+                            <span class="dq-btn-action">Jawab Bersama &rarr;</span>
+                        </div>
+                    </div>
+
+                    <!-- Relationship Level Card -->
+                    <div class="card card-relationship-level">
+                        <div class="level-header">
+                            <span>Relationship Level</span>
+                            <strong id="rel-level-badge">Level 3 - Pasangan Romantis</strong>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="rel-level-progress" style="width: 65%;"></div>
+                        </div>
+                        <div class="level-footer">
+                            <span>Soulmate (Lv. 4) berikutnya</span>
+                            <span id="rel-level-pts">180 / 300 Poin</span>
+                        </div>
+                    </div>
+
+                    <!-- Daily Love Quote Card -->
+                    <div class="card card-love-quote">
+                        <span class="quote-mark">“</span>
+                        <p id="daily-quote-text">Mencintaimu adalah hal terindah yang pernah terjadi di dalam hidupku. Terima kasih telah bersamaku.</p>
+                        <span class="quote-author">— Togetherly Romantic Quote</span>
+                    </div>
+
+                    <!-- Love Rescue Mode Quick Button -->
+                    <div class="love-rescue-banner">
+                        <div class="rescue-desc">
+                            <h4>Sedang salah paham dengan pasangan?</h4>
+                            <p>Tenangkan suasana dan ingatkan kembali masa-masa indah kalian.</p>
+                        </div>
+                        <button class="btn btn-rescue ripple-btn" onclick="navigateTo('screen-love-rescue')">
+                            ❤️🩹 Kami Sedang Bertengkar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. REALTIME CHAT SCREEN -->
+            <section class="screen" id="screen-chat">
+                <div class="chat-header">
+                    <div class="chat-back" onclick="navigateTo('screen-home')">
+                        <svg viewBox="0 0 24 24" class="hdr-back-icon"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                    </div>
+                    <div class="chat-partner-info">
+                        <div class="chat-avatar">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FF5C8A'/><text x='50' y='60' font-size='40' text-anchor='middle'>👩</text></svg>" alt="Partner" class="avatar-img">
+                            <span class="online-indicator"></span>
+                        </div>
+                        <div class="chat-name-col">
+                            <strong class="lbl-partner-name">Adelia</strong>
+                            <span class="chat-status" id="chat-partner-status">Online</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-chat-action" onclick="searchChat()"><svg viewBox="0 0 24 24" class="chat-act-icon"><circle cx='11' cy='11' r='8' stroke='currentColor' stroke-width='2' fill='none'/><path d='M21 21l-4.35-4.35' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></button>
+                    </div>
+                </div>
+
+                <!-- Chat Search Bar -->
+                <div class="chat-search-bar" id="chat-search-bar">
+                    <input type="text" id="chat-search-input" placeholder="Cari pesan..." oninput="filterChatMessages()">
+                    <button class="btn-close-search" onclick="toggleChatSearch(false)">✕</button>
+                </div>
+
+                <!-- Chat Message Area -->
+                <div class="chat-messages-container" id="chat-messages">
+                    <!-- Messages will be injected by app.js -->
+                </div>
+
+                <!-- Reply Preview Bar -->
+                <div class="chat-reply-preview" id="chat-reply-preview">
+                    <div class="reply-line"></div>
+                    <div class="reply-content-box">
+                        <span class="reply-sender" id="reply-preview-sender">Adelia</span>
+                        <p class="reply-text" id="reply-preview-text">Pesan yang dibalas</p>
+                    </div>
+                    <button class="btn-cancel-reply" onclick="cancelReply()">✕</button>
+                </div>
+
+                <!-- Chat Input Controls -->
+                <div class="chat-input-bar">
+                    <button class="btn-input-attachment" onclick="toggleEmojiPicker()">😊</button>
+                    <button class="btn-input-attachment" onclick="toggleStickerPicker()">🖼️</button>
+                    
+                    <div class="chat-input-wrapper">
+                        <textarea id="chat-message-input" rows="1" placeholder="Ketik pesan cinta..." oninput="handleChatTyping()"></textarea>
+                    </div>
+                    
+                    <button class="btn-chat-send" id="btn-chat-send" onclick="sendChatMessage()">
+                        <svg viewBox="0 0 24 24" class="send-icon"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="btn-chat-send mic-active" id="btn-chat-voice" onclick="simulateVoiceNote()">
+                        🎤
+                    </button>
+                </div>
+
+                <!-- Emoji & Sticker Picker Modals -->
+                <div class="picker-panel" id="emoji-picker-panel">
+                    <div class="picker-header">
+                        <span>Pilih Emoji</span>
+                        <button onclick="toggleEmojiPicker(false)">✕</button>
+                    </div>
+                    <div class="emojis-grid">
+                        <span onclick="insertEmoji('❤️')">❤️</span>
+                        <span onclick="insertEmoji('💖')">💖</span>
+                        <span onclick="insertEmoji('😘')">😘</span>
+                        <span onclick="insertEmoji('😍')">😍</span>
+                        <span onclick="insertEmoji('💕')">💕</span>
+                        <span onclick="insertEmoji('🥰')">🥰</span>
+                        <span onclick="insertEmoji('🥺')">🥺</span>
+                        <span onclick="insertEmoji('😊')">😊</span>
+                        <span onclick="insertEmoji('🌸')">🌸</span>
+                        <span onclick="insertEmoji('✨')">✨</span>
+                        <span onclick="insertEmoji('🌹')">🌹</span>
+                        <span onclick="insertEmoji('🎂')">🎂</span>
+                        <span onclick="insertEmoji('👫')">👫</span>
+                        <span onclick="insertEmoji('🧸')">🧸</span>
+                        <span onclick="insertEmoji('💌')">💌</span>
+                        <span onclick="insertEmoji('🎉')">🎉</span>
+                    </div>
+                </div>
+
+                <div class="picker-panel" id="sticker-picker-panel">
+                    <div class="picker-header">
+                        <span>Pilih Stiker Romantis</span>
+                        <button onclick="toggleStickerPicker(false)">✕</button>
+                    </div>
+                    <div class="stickers-grid">
+                        <div class="sticker-item" onclick="sendSticker('sticker_cuddle')">🤗 Cuddle</div>
+                        <div class="sticker-item" onclick="sendSticker('sticker_love')">❤️ Love You</div>
+                        <div class="sticker-item" onclick="sendSticker('sticker_miss')">🥺 Miss You</div>
+                        <div class="sticker-item" onclick="sendSticker('sticker_sorry')">🙏 Maaf ya</div>
+                        <div class="sticker-item" onclick="sendSticker('sticker_celebrate')">🎉 Yay!</div>
+                        <div class="sticker-item" onclick="sendSticker('sticker_hug')">🧸 Peluk</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. DAILY QUESTION SCREEN -->
+            <section class="screen" id="screen-daily-question">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-home')">←</button>
+                    <h2>Daily Question 💌</h2>
+                </div>
+
+                <div class="dq-container">
+                    <div class="dq-question-card">
+                        <div class="dq-date-lbl">Pertanyaan Hari Ini</div>
+                        <h3 id="dq-question-content">"Apa hal kecil yang dilakukan pasanganmu hari ini yang membuatmu tersenyum?"</h3>
+                    </div>
+
+                    <div class="dq-answers-block">
+                        <div class="dq-answer-box user-dq" id="dq-user-answered-box">
+                            <div class="dq-ans-header">
+                                <span class="user-role-badge">Jawaban Kamu</span>
+                            </div>
+                            <p class="dq-ans-text" id="dq-user-ans-text">Belum menjawab</p>
+                        </div>
+
+                        <div class="dq-answer-box partner-dq locked" id="dq-partner-answered-box">
+                            <div class="dq-ans-header">
+                                <span class="partner-role-badge"><span class="lbl-partner-name">Adelia</span></span>
+                            </div>
+                            <div class="locked-overlay" id="dq-partner-locked-overlay">
+                                <span>🔒 Jawab pertanyaanmu untuk membuka jawaban pasangan</span>
+                            </div>
+                            <p class="dq-ans-text" id="dq-partner-ans-text">Adelia menjawab: "Ketika kamu kirim pesan selamat pagi tadi, bikin hari kerjaku jadi semangat banget! 🥰"</p>
+                        </div>
+                    </div>
+
+                    <div class="dq-input-area" id="dq-input-area-form">
+                        <textarea id="dq-input-textarea" class="form-control" placeholder="Tulis jawaban jujur & manismu di sini..." rows="3"></textarea>
+                        <button class="btn btn-primary btn-block ripple-btn" onclick="submitDailyQuestionAnswer()">Kirim Jawaban</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. MOOD TRACKER SCREEN -->
+            <section class="screen" id="screen-mood-tracker">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-home')">←</button>
+                    <h2>Mood Tracker 📊</h2>
+                </div>
+
+                <div class="mood-tracker-scroll-box">
+                    <div class="card card-mood-chart">
+                        <h3>Statistik Tren Mood Mingguan</h3>
+                        <div class="chart-wrapper">
+                            <svg class="mood-svg-chart" viewBox="0 0 300 120" id="mood-chart-svg">
+                                <line x1="0" y1="20" x2="300" y2="20" stroke="#eee" stroke-dasharray="3"/>
+                                <line x1="0" y1="50" x2="300" y2="50" stroke="#eee" stroke-dasharray="3"/>
+                                <line x1="0" y1="80" x2="300" y2="80" stroke="#eee" stroke-dasharray="3"/>
+                                <line x1="0" y1="110" x2="300" y2="110" stroke="#eee" stroke-dasharray="3"/>
+                                <text x="290" y="24" font-size="8" fill="#aaa" text-anchor="end">Senang</text>
+                                <text x="290" y="65" font-size="8" fill="#aaa" text-anchor="end">Biasa</text>
+                                <text x="290" y="105" font-size="8" fill="#aaa" text-anchor="end">Lelah</text>
+                                
+                                <path id="chart-user-path" d="M 20 80 Q 70 30 120 50 T 220 20 T 280 40" fill="none" stroke="var(--color-primary)" stroke-width="3"/>
+                                <path id="chart-partner-path" d="M 20 50 Q 70 60 120 20 T 220 80 T 280 30" fill="none" stroke="#6C5CE7" stroke-width="3" stroke-dasharray="2 2"/>
+                            </svg>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-color user-col"></span>Kamu</span>
+                            <span class="legend-item"><span class="legend-color partner-col"></span><span class="lbl-partner-name">Adelia</span></span>
+                        </div>
+                    </div>
+
+                    <div class="card card-mood-calendar">
+                        <h3>Kalender Mood Bulan Ini</h3>
+                        <div class="calendar-days-grid" id="mood-calendar-grid">
+                            <!-- Injected by app.js -->
+                        </div>
+                    </div>
+
+                    <div class="card card-mood-history">
+                        <h3>Riwayat Mood Terakhir</h3>
+                        <div class="mood-history-list" id="mood-history-container">
+                            <!-- Injected by app.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. DATE PLANNER SCREEN -->
+            <section class="screen" id="screen-date-planner">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-home')">←</button>
+                    <h2>Date Planner 🗓️</h2>
+                    <button class="btn-header-add" onclick="showAddDateModal(true)">+</button>
+                </div>
+
+                <div class="date-scroll-container">
+                    <div class="dates-list-section">
+                        <h3>Rencana Kencan Mendatang</h3>
+                        <div class="dates-cards-list" id="upcoming-dates-list">
+                            <!-- Injected by app.js -->
+                        </div>
+                    </div>
+                    
+                    <div class="dates-list-section">
+                        <h3>Kencan yang Telah Dilalui</h3>
+                        <div class="dates-cards-list past-dates" id="past-dates-list">
+                            <!-- Injected by app.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Date Modal -->
+                <div class="modal-overlay" id="add-date-modal">
+                    <div class="modal-card">
+                        <div class="modal-hdr">
+                            <h3>Tambah Rencana Kencan</h3>
+                            <button class="btn-close-modal" onclick="showAddDateModal(false)">✕</button>
+                        </div>
+                        <form id="form-add-date" onsubmit="handleAddDateSubmit(event)">
+                            <div class="form-group">
+                                <label for="date-title">Nama Kegiatan</label>
+                                <input type="text" id="date-title" class="form-control" placeholder="Contoh: Makan Malam Romantis" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="date-category">Kategori</label>
+                                <select id="date-category" class="form-control">
+                                    <option value="🍽️ Makan malam">🍽️ Makan malam</option>
+                                    <option value="🎬 Nonton film">🎬 Nonton film</option>
+                                    <option value="🚗 Jalan-jalan">🚗 Jalan-jalan</option>
+                                    <option value="✈️ Liburan">✈️ Liburan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date-time">Tanggal & Jam</label>
+                                <input type="datetime-local" id="date-time" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="date-location">Lokasi</label>
+                                <input type="text" id="date-location" class="form-control" placeholder="Contoh: Sky Lounge Restaurant" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="date-notes">Catatan Tambahan</label>
+                                <textarea id="date-notes" class="form-control" placeholder="Tulis dresscode atau catatan..." rows="2"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="date-reminder" checked>
+                                    <span class="checkmark"></span>
+                                    Kirim pengingat H-1 kencan
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block ripple-btn">Simpan Jadwal</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. LOVE GALLERY SCREEN -->
+            <section class="screen" id="screen-gallery">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-home')">←</button>
+                    <h2>Galeri Foto 📸</h2>
+                    <button class="btn-header-add" onclick="triggerGalleryUpload()">+</button>
+                </div>
+
+                <input type="file" id="gallery-file-input" class="hidden" accept="image/*" onchange="handleGalleryUpload(event)">
+
+                <div class="gallery-categories-slider">
+                    <button class="category-pill active" onclick="filterGallery('Semua', this)">Semua</button>
+                    <button class="category-pill" onclick="filterGallery('First Meet', this)">First Meet</button>
+                    <button class="category-pill" onclick="filterGallery('First Date', this)">First Date</button>
+                    <button class="category-pill" onclick="filterGallery('Anniversary', this)">Anniversary</button>
+                    <button class="category-pill" onclick="filterGallery('Liburan', this)">Liburan</button>
+                    <button class="category-pill" onclick="filterGallery('Momen Lucu', this)">Momen Lucu</button>
+                </div>
+
+                <div class="gallery-slideshow-card">
+                    <div class="slideshow-image-wrapper">
+                        <img src="" alt="Slideshow Image" id="slideshow-img">
+                        <div class="slideshow-caption" id="slideshow-caption">Loading...</div>
+                    </div>
+                    <div class="slideshow-controls">
+                        <button onclick="prevSlideShow()">◀</button>
+                        <span id="slideshow-indicator">1 / 5</span>
+                        <button onclick="nextSlideShow()">▶</button>
+                    </div>
+                </div>
+
+                <div class="gallery-scroll-container">
+                    <div class="gallery-grid" id="gallery-photo-grid">
+                        <!-- Injected by app.js -->
+                    </div>
+                </div>
+
+                <!-- Fullscreen Image Viewer -->
+                <div class="modal-overlay" id="gallery-fullscreen-modal" onclick="closeFullscreenImage()">
+                    <div class="fullscreen-view-container">
+                        <img src="" id="fullscreen-view-img" alt="Fullscreen picture">
+                        <p id="fullscreen-view-caption">Caption</p>
+                        <span class="close-fs">Tutup ✕</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. MEMORY TIMELINE SCREEN -->
+            <section class="screen" id="screen-timeline">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-home')">←</button>
+                    <h2>Memory Timeline ❤️</h2>
+                    <button class="btn-header-add" onclick="showAddTimelineModal(true)">+</button>
+                </div>
+
+                <div class="timeline-scroll-box">
+                    <div class="timeline-tree" id="timeline-container">
+                        <!-- Injected by app.js -->
+                    </div>
+                </div>
+
+                <!-- Add Timeline Modal -->
+                <div class="modal-overlay" id="add-timeline-modal">
+                    <div class="modal-card">
+                        <div class="modal-hdr">
+                            <h3>Tambah Milestone Hubungan</h3>
+                            <button class="btn-close-modal" onclick="showAddTimelineModal(false)">✕</button>
+                        </div>
+                        <form id="form-add-timeline" onsubmit="handleAddTimelineSubmit(event)">
+                            <div class="form-group">
+                                <label for="timeline-title">Nama Momen Spesial</label>
+                                <input type="text" id="timeline-title" class="form-control" placeholder="Contoh: Pertama kali nonton bioskop" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="timeline-date">Tanggal Kejadian</label>
+                                <input type="date" id="timeline-date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="timeline-desc">Deskripsi Momen</label>
+                                <textarea id="timeline-desc" class="form-control" placeholder="Ceritakan bagaimana perasaan kalian saat itu..." rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="timeline-icon">Pilih Emoji Ikon</label>
+                                <select id="timeline-icon" class="form-control">
+                                    <option value="📅">📅 Kalender</option>
+                                    <option value="📸">📸 Foto Bersama</option>
+                                    <option value="🎂">🎂 Ulang Tahun</option>
+                                    <option value="🍽️">🍽️ Makan Malam</option>
+                                    <option value="✈️">✈️ Liburan Pertama</option>
+                                    <option value="💍">💍 Tunangan/Nikah</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block ripple-btn">Tambah ke Timeline</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12. SHARED NOTES SCREEN -->
+            <section class="screen" id="screen-notes">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-home')">←</button>
+                    <h2>Catatan Bersama 📝</h2>
+                    <button class="btn-header-add" onclick="showAddNoteModal(true)">+</button>
+                </div>
+
+                <div class="notes-tabs">
+                    <button class="tab-btn active" id="tab-notes-list" onclick="switchNotesTab('notes')">Catatan</button>
+                    <button class="tab-btn" id="tab-wishlist-list" onclick="switchNotesTab('wishlist')">Wishlist & Rencana</button>
+                </div>
+
+                <div class="notes-scroll-container">
+                    <div class="notes-grid" id="notes-grid-items">
+                        <!-- Injected by app.js -->
+                    </div>
+                </div>
+
+                <!-- Add/Edit Note Modal -->
+                <div class="modal-overlay" id="add-note-modal">
+                    <div class="modal-card">
+                        <div class="modal-hdr">
+                            <h3 id="note-modal-title">Tambah Catatan</h3>
+                            <button class="btn-close-modal" onclick="showAddNoteModal(false)">✕</button>
+                        </div>
+                        <form id="form-add-note" onsubmit="handleNoteSubmit(event)">
+                            <input type="hidden" id="note-edit-id">
+                            <div class="form-group">
+                                <label for="note-title">Judul Catatan</label>
+                                <input type="text" id="note-title" class="form-control" placeholder="Contoh: Rencana Belanja Bulanan" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="note-content">Isi Catatan / Checklist Items (Satu item per baris untuk Checklist)</label>
+                                <textarea id="note-content" class="form-control" placeholder="Tulis isi catatan di sini..." rows="5" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="note-is-checklist" onchange="toggleNoteChecklistMode()">
+                                    <span class="checkmark"></span>
+                                    Format sebagai Checklist
+                                </label>
+                            </div>
+                            <div class="form-group" id="note-type-group">
+                                <label for="note-category-type">Tipe</label>
+                                <select id="note-category-type" class="form-control">
+                                    <option value="notes">Catatan Umum</option>
+                                    <option value="wishlist">Wishlist & Masa Depan</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block ripple-btn" id="btn-save-note">Simpan Catatan</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 13. RELATIONSHIP HEALTH SCREEN -->
+            <section class="screen" id="screen-health">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-home')">←</button>
+                    <h2>Kesehatan Hubungan 📊</h2>
+                </div>
+
+                <div class="health-scroll-container">
+                    <div class="card card-overall-health">
+                        <div class="overall-score-wheel">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring-bg" stroke="#FFD9E6" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                <circle class="progress-ring-bar" stroke="var(--color-primary)" stroke-width="8" stroke-dasharray="314.16" stroke-dashoffset="47.12" fill="transparent" r="50" cx="60" cy="60" id="health-ring-overall"/>
+                            </svg>
+                            <div class="overall-score-txt">
+                                <span class="val" id="health-score-val">85%</span>
+                                <span class="lbl">Sangat Sehat</span>
+                            </div>
+                        </div>
+                        <div class="overall-desc">
+                            <h3>Hubungan Kalian Sangat Kuat!</h3>
+                            <p>Komunikasi berjalan baik dan kalian sering menghabiskan waktu berkualitas bersama.</p>
+                        </div>
+                    </div>
+
+                    <div class="card card-health-categories">
+                        <h3>Detail Aspek Hubungan</h3>
+                        
+                        <div class="health-progress-row">
+                            <div class="progress-info">
+                                <span>❤️ Komunikasi</span>
+                                <strong>88%</strong>
+                            </div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
+                        </div>
+                        
+                        <div class="health-progress-row">
+                            <div class="progress-info">
+                                <span>❤️ Perhatian & Dukungan</span>
+                                <strong>90%</strong>
+                            </div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+                        </div>
+
+                        <div class="health-progress-row">
+                            <div class="progress-info">
+                                <span>❤️ Waktu Kualitas</span>
+                                <strong>80%</strong>
+                            </div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+                        </div>
+
+                        <div class="health-progress-row">
+                            <div class="progress-info">
+                                <span>❤️ Aktivitas & Hobi</span>
+                                <strong>82%</strong>
+                            </div>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 82%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card card-health-advice">
+                        <h3>Saran Cinta Hari Ini 💡</h3>
+                        <p id="relationship-advice-text">
+                            Cobalah untuk melakukan kencan di luar akhir pekan ini tanpa menggunakan ponsel selama makan malam. Fokuslah mendengarkan cerita satu sama lain untuk mempererat keintiman emosional.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 14. LOVE RESCUE MODE SCREEN -->
+            <section class="screen" id="screen-love-rescue">
+                <div class="rescue-background-overlay"></div>
+                
+                <div class="rescue-content-wrapper">
+                    <div class="rescue-header">
+                        <button class="btn-back-rescue" onclick="exitLoveRescueMode()">✕ Keluar</button>
+                        <span class="rescue-badge-top">🤍 Ruang Tenang Togetherly</span>
+                    </div>
+
+                    <div class="rescue-body">
+                        <div class="audio-calm-player">
+                            <span class="music-icon pulse">🎵</span>
+                            <div class="music-info">
+                                <strong>Calming Ambient Melody</strong>
+                                <span id="music-status-txt">Memutar musik relaksasi...</span>
+                            </div>
+                            <button class="btn-toggle-music" id="btn-toggle-music" onclick="toggleCalmingMusic()">
+                                ⏸️
+                            </button>
+                        </div>
+
+                        <div class="rescue-slideshow-box" id="rescue-slideshow-container">
+                            <img src="" alt="Kenangan Indah" id="rescue-slide-img">
+                            <div class="rescue-slide-caption" id="rescue-slide-caption">Momen indah kita</div>
+                        </div>
+
+                        <div class="rescue-messages-carousel">
+                            <div class="card card-rescue-msg">
+                                <span class="quote-symbol">❝</span>
+                                <p id="rescue-quote-content">"Setiap hubungan memiliki ujian, tapi setiap kenangan indah adalah alasan untuk saling memahami."</p>
+                                <span class="quote-sender-lbl">Togetherly</span>
+                            </div>
+                        </div>
+
+                        <div class="rescue-stats-box">
+                            <p>Hari ini kita sudah bersama selama <strong id="rescue-days-count">578 Hari</strong>.</p>
+                            <p>Ingat janji suci kita pada tanggal <strong id="rescue-anniversary-date">15 November 2024</strong>.</p>
+                        </div>
+
+                        <div class="rescue-advice-box">
+                            <p>Tarik napas dalam-dalam. Saling mendengarkan adalah kunci mengatasi ego. Ingatlah bahwa kalian berdua berada di tim yang sama, bukan saling melawan.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 15. COUPLE GAMES SCREEN -->
+            <section class="screen" id="screen-games">
+                <div class="screen-header">
+                    <h2>Couple Games 🎮</h2>
+                    <p class="subtitle">Seberapa kenal kamu dengan pasanganmu?</p>
+                </div>
+
+                <div class="games-scroll-container">
+                    <div class="card card-games-scoreboard">
+                        <h3>Papan Skor Pasangan</h3>
+                        <div class="scores-row">
+                            <div class="score-block user">
+                                <span class="avatar">🧑</span>
+                                <span class="name" id="games-user-name">Kamu</span>
+                                <strong class="score-val" id="games-user-score">0</strong>
+                            </div>
+                            <div class="score-vs-divider">VS</div>
+                            <div class="score-block partner">
+                                <span class="avatar">👩</span>
+                                <span class="name" id="games-partner-name">Adelia</span>
+                                <strong class="score-val" id="games-partner-score">0</strong>
+                            </div>
+                        </div>
+                        <div class="compatibility-meter">
+                            <span>Persentase Kecocokan: <strong id="games-compat-percent">0%</strong></span>
+                            <div class="progress-bar-container"><div class="progress-bar-fill" id="games-compat-progress" style="width: 0%;"></div></div>
+                        </div>
+                        <div class="games-badge-award">
+                            <span>Lencana Pencapaian:</span>
+                            <span class="badge-pill silver" id="games-badge-pill">🥉 Baru Mengenal</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-games-play" id="quiz-intro-card">
+                        <h3>Tebak Kesukaan Pasangan</h3>
+                        <p>Kuis interaktif ini terbagi menjadi dua tahap: Anda mengisi jawaban rahasia, lalu pasangan harus menebaknya!</p>
+                        <button class="btn btn-accent btn-block ripple-btn" onclick="startCoupleQuiz()">Mulai Permainan Baru</button>
+                    </div>
+
+                    <div class="card card-games-play hidden" id="quiz-step1-card">
+                        <span class="quiz-step-indicator">TAHAP 1: Set Jawaban Rahasiamu</span>
+                        <h3 id="quiz-q-text-step1">Pertanyaan 1: Apa makanan kesukaanku?</h3>
+                        <div class="quiz-options-group">
+                            <button class="quiz-opt-btn" onclick="selectSecretAnswer('A')">A. <span id="q-opt-a-txt1">Nasi Goreng</span></button>
+                            <button class="quiz-opt-btn" onclick="selectSecretAnswer('B')">B. <span id="q-opt-b-txt1">Sate Ayam</span></button>
+                            <button class="quiz-opt-btn" onclick="selectSecretAnswer('C')">C. <span id="q-opt-c-txt1">Bakso</span></button>
+                            <button class="quiz-opt-btn" onclick="selectSecretAnswer('D')">D. <span id="q-opt-d-txt1">Pasta / Spaghetti</span></button>
+                        </div>
+                    </div>
+
+                    <div class="card card-games-play hidden" id="quiz-step2-card">
+                        <span class="quiz-step-indicator">TAHAP 2: Tebak Jawaban Pasanganmu</span>
+                        <h3 id="quiz-q-text-step2">Tebak kesukaan Adelia:</h3>
+                        <p class="quiz-subtext">Pilih opsi yang menurutmu dipilih oleh Adelia!</p>
+                        <div class="quiz-options-group">
+                            <button class="quiz-opt-btn" onclick="submitPartnerGuess('A')">A. <span id="q-opt-a-txt2">Nasi Goreng</span></button>
+                            <button class="quiz-opt-btn" onclick="submitPartnerGuess('B')">B. <span id="q-opt-b-txt2">Sate Ayam</span></button>
+                            <button class="quiz-opt-btn" onclick="submitPartnerGuess('C')">C. <span id="q-opt-c-txt2">Bakso</span></button>
+                            <button class="quiz-opt-btn" onclick="submitPartnerGuess('D')">D. <span id="q-opt-d-txt2">Pasta / Spaghetti</span></button>
+                        </div>
+                    </div>
+
+                    <div class="card card-games-play hidden" id="quiz-result-card">
+                        <div class="quiz-result-icon" id="quiz-res-emoji">🎉</div>
+                        <h3 id="quiz-res-headline">Jawabanmu Benar!</h3>
+                        <p id="quiz-res-desc">Kamu menebak dengan tepat dan mendapatkan +10 poin!</p>
+                        <button class="btn btn-primary btn-block ripple-btn" onclick="nextQuizQuestion()">Lanjutkan Kuis</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 16. ANNIVERSARY & COUNTDOWN SCREEN -->
+            <section class="screen" id="screen-anniversary">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-home')">←</button>
+                    <h2>Anniversary & Hari Jadi 🗓️</h2>
+                </div>
+
+                <div class="confetti-overlay" id="anniversary-confetti-canvas"></div>
+
+                <div class="anniversary-scroll-container">
+                    <div class="card card-anniversary-countdown">
+                        <h3>Hari Jadi Berikutnya</h3>
+                        <div class="countdown-row">
+                            <div class="countdown-box">
+                                <strong id="cd-days">00</strong>
+                                <span>Hari</span>
+                            </div>
+                            <div class="countdown-box">
+                                <strong id="cd-hours">00</strong>
+                                <span>Jam</span>
+                            </div>
+                            <div class="countdown-box">
+                                <strong id="cd-minutes">00</strong>
+                                <span>Menit</span>
+                            </div>
+                            <div class="countdown-box">
+                                <strong id="cd-seconds">00</strong>
+                                <span>Detik</span>
+                            </div>
+                        </div>
+                        <p class="anniversary-target-lbl">Menuju Anniversary ke-<span id="anniversary-next-count">2</span> pada <span id="anniversary-next-date">15 November 2026</span></p>
+                    </div>
+
+                    <div class="card card-anniversary-wishes">
+                        <div class="wishes-heart-icon">💖</div>
+                        <h3>Ucapan Bahagia Otomatis</h3>
+                        <p id="anniversary-auto-wish-text">
+                            "Setiap detik bersamamu adalah berkah. Selamat merayakan hari-hari indah kita, semoga cinta kita terus tumbuh semakin kuat setiap hari!"
+                        </p>
+                    </div>
+
+                    <div class="card card-anniversary-milestones">
+                        <h3>Milestone Hari Jadi</h3>
+                        <ul class="anniversary-milestone-list">
+                            <li>
+                                <span class="badge-year">Anniversary 1</span>
+                                <span class="milestone-desc">15 Nov 2025 • Merayakan makan malam romantis di atas gedung</span>
+                            </li>
+                            <li>
+                                <span class="badge-year">Anniversary 2</span>
+                                <span class="milestone-desc">15 Nov 2026 • Bersiap untuk kejutan kencan istimewa</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 17. PROFILE SCREEN -->
+            <section class="screen" id="screen-profile">
+                <div class="profile-header">
+                    <div class="profile-main-photos">
+                        <div class="profile-photo-circle">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFD9E6'/><text x='50' y='60' font-size='40' text-anchor='middle'>🧑</text></svg>" alt="User" class="profile-avatar-self" id="profile-avatar-self">
+                        </div>
+                        <div class="profile-conn-heart">❤️</div>
+                        <div class="profile-photo-circle">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FF5C8A'/><text x='50' y='60' font-size='40' text-anchor='middle'>👩</text></svg>" alt="Partner" class="profile-avatar-partner" id="profile-avatar-partner">
+                        </div>
+                    </div>
+                    <h2 class="profile-names"><span id="profile-user-name">Kamu</span> & <span id="profile-partner-name">Adelia</span></h2>
+                    <p class="profile-since">Bersama sejak <span id="profile-anniversary-date">15 November 2024</span></p>
+                    <button class="btn btn-outline-sm" onclick="navigateTo('screen-settings')">⚙️ Pengaturan</button>
+                </div>
+
+                <div class="profile-scroll-container">
+                    <div class="profile-stats-grid">
+                        <div class="stat-card">
+                            <span class="val" id="profile-stat-days">578</span>
+                            <span class="lbl">Hari Bersama</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="val" id="profile-stat-photos">12</span>
+                            <span class="lbl">Foto Kenangan</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="val" id="profile-stat-notes">8</span>
+                            <span class="lbl">Catatan Bersama</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="val" id="profile-stat-level">Lv. 3</span>
+                            <span class="lbl">Tingkat Hubungan</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-profile-badges">
+                        <h3>Lencana Cinta Diraih</h3>
+                        <div class="badges-row">
+                            <div class="badge-item active" title="Telah terhubung dengan pasangan">
+                                <span class="badge-icon">💍</span>
+                                <span class="badge-name">Terhubung</span>
+                            </div>
+                            <div class="badge-item active" title="Pencapaian 500 hari bersama">
+                                <span class="badge-icon">💖</span>
+                                <span class="badge-name">500 Hari</span>
+                            </div>
+                            <div class="badge-item active" title="Skor game kuis tinggi">
+                                <span class="badge-icon">🥇</span>
+                                <span class="badge-name">Soulmate</span>
+                            </div>
+                            <div class="badge-item" id="badge-anniversary-2" title="Merayakan Anniversary ke-2">
+                                <span class="badge-icon">🎉</span>
+                                <span class="badge-name">Anniversary 2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-profile-details">
+                        <h3>Informasi Pasangan</h3>
+                        <div class="profile-info-row">
+                            <span>Nama Lengkap Pasangan:</span>
+                            <strong class="lbl-partner-name">Adelia</strong>
+                        </div>
+                        <div class="profile-info-row">
+                            <span>Kode Hubungan:</span>
+                            <strong>TOG-1234</strong>
+                        </div>
+                        <div class="profile-info-row">
+                            <span>Tanggal Terhubung:</span>
+                            <strong>16 Juni 2026</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 18. SETTINGS SCREEN -->
+            <section class="screen" id="screen-settings">
+                <div class="screen-header-with-back">
+                    <button class="btn-back" onclick="navigateTo('screen-profile')">←</button>
+                    <h2>Pengaturan ⚙️</h2>
+                </div>
+
+                <div class="settings-scroll-container">
+                    <div class="card card-settings-item">
+                        <h3>Ubah Profil Hubungan</h3>
+                        <form id="form-update-profile" onsubmit="handleProfileUpdate(event)">
+                            <div class="form-group">
+                                <label for="settings-user-name">Nama Anda</label>
+                                <input type="text" id="settings-user-name" class="form-control" value="Kamu" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-partner-name">Nama Pasangan</label>
+                                <input type="text" id="settings-partner-name" class="form-control" value="Adelia" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-anniversary">Tanggal Jadian</label>
+                                <input type="date" id="settings-anniversary" class="form-control" value="2024-11-15" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block ripple-btn">Perbarui Data</button>
+                        </form>
+                    </div>
+
+                    <div class="card card-settings-options">
+                        <h3>Pengaturan Aplikasi</h3>
+                        
+                        <div class="settings-option-toggle">
+                            <div class="option-lbl">
+                                <strong>Mode Gelap (Dark Mode)</strong>
+                                    <span>Gaya tampilan romantis gelap</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="settings-dark-mode" onchange="toggleDarkMode(this)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-option-toggle">
+                            <div class="option-lbl">
+                                <strong>Notifikasi Pengingat</strong>
+                                <span>Harian, kencan, & anniversary</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="settings-notifications" checked onchange="showToast('Notifikasi diperbarui!')">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-option-toggle">
+                            <div class="option-lbl">
+                                <strong>Koneksi Privat</strong>
+                                <span>Hanya pasangan yang bisa melihat galeri</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="settings-privacy" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="card card-settings-actions">
+                        <h3>Data & Keamanan</h3>
+                        <button class="btn btn-outline btn-block" onclick="backupCoupleData()">📥 Backup Data Hubungan (JSON)</button>
+                        <button class="btn btn-outline btn-block text-danger" onclick="clearCoupleData()">🗑️ Hapus Semua Data</button>
+                        <button class="btn btn-danger btn-block ripple-btn" onclick="handleLogout()">Keluar Akun</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Android Bottom Navigation Bar (Main Tab Views switcher) -->
+        <nav class="phone-bottom-nav" id="main-bottom-navigation">
+            <button class="nav-item active" onclick="switchTab('screen-home', this)">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('screen-chat', this)">
+                <span class="nav-icon chat-nav-badge-wrapper">
+                    💬
+                    <span class="chat-badge hidden" id="chat-nav-badge-count">1</span>
+                </span>
+                <span class="nav-label">Chat</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('screen-games', this)">
+                <span class="nav-icon">🎮</span>
+                <span class="nav-label">Games</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('screen-gallery', this)">
+                <span class="nav-icon">📸</span>
+                <span class="nav-label">Memories</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('screen-profile', this)">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Core Javascript Code -->
+    <script src="app.js"></script>
+</body>
+</html>
